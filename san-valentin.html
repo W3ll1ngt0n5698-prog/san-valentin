@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres ser mi San Valentín? 💕</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose-petal: #ffd4d4;
+            --deep-rose: #ff6b9d;
+            --romantic-red: #c41e3a;
+            --soft-cream: #fff8f0;
+            --gold-accent: #d4af37;
+            --text-dark: #2d1b1b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Crimson Text', serif;
+            background: linear-gradient(135deg, var(--soft-cream) 0%, var(--rose-petal) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+            color: var(--text-dark);
+        }
+
+        /* Floating hearts animation */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0;
+            animation: float 8s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main container */
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            width: 90%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 60px 40px;
+            box-shadow: 
+                0 20px 60px rgba(196, 30, 58, 0.15),
+                0 0 0 1px rgba(255, 255, 255, 0.5);
+            text-align: center;
+            animation: fadeInScale 1s ease-out;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .header-emoji {
+            font-size: 80px;
+            animation: pulse 2s infinite;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 700;
+            color: var(--romantic-red);
+            margin-bottom: 30px;
+            line-height: 1.2;
+            letter-spacing: 1px;
+        }
+
+        .message {
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
+            line-height: 1.8;
+            color: var(--text-dark);
+            margin-bottom: 40px;
+            font-weight: 400;
+        }
+
+        .message em {
+            font-style: italic;
+            color: var(--romantic-red);
+            font-weight: 600;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .btn {
+            padding: 18px 45px;
+            font-size: 1.2rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, var(--romantic-red), var(--deep-rose));
+            color: white;
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 30px rgba(196, 30, 58, 0.4);
+        }
+
+        .btn-no {
+            background: white;
+            color: var(--romantic-red);
+            border: 2px solid var(--romantic-red);
+            position: relative;
+        }
+
+        .btn-no:hover {
+            background: var(--rose-petal);
+            transform: translateY(-2px);
+        }
+
+        /* Success message */
+        .success-message {
+            display: none;
+            animation: fadeInScale 0.8s ease-out;
+        }
+
+        .success-message.active {
+            display: block;
+        }
+
+        .celebration-emoji {
+            font-size: 100px;
+            margin-bottom: 20px;
+            animation: celebrate 0.6s ease-in-out;
+        }
+
+        @keyframes celebrate {
+            0%, 100% {
+                transform: rotate(0deg) scale(1);
+            }
+            25% {
+                transform: rotate(-15deg) scale(1.2);
+            }
+            75% {
+                transform: rotate(15deg) scale(1.2);
+            }
+        }
+
+        .success-message h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--romantic-red);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .success-message p {
+            font-size: clamp(1.1rem, 3vw, 1.3rem);
+            line-height: 1.8;
+            color: var(--text-dark);
+        }
+
+        /* Decorative elements */
+        .deco-line {
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold-accent), transparent);
+            margin: 30px auto;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                padding: 40px 25px;
+            }
+
+            .buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .header-emoji {
+                font-size: 60px;
+            }
+        }
+
+        /* Confetti animation */
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--deep-rose);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .confetti.active {
+            animation: confetti-fall 3s linear forwards;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Main content -->
+    <div class="container">
+        <div id="questionSection">
+            <div class="header-emoji">💝</div>
+            <h1>¿Quieres ser mi San Valentín?</h1>
+            <div class="deco-line"></div>
+            <p class="message">
+                En este día tan especial, quiero preguntarte algo que llevo tiempo pensando...<br><br>
+                <em>¿Serías mi San Valentín?</em><br><br>
+                Cada momento contigo es único, y me encantaría celebrar este día juntos.
+            </p>
+            <div class="buttons">
+                <button class="btn btn-yes" onclick="handleYes()">¡Sí, quiero! 💕</button>
+                <button class="btn btn-no" id="noBtn" onclick="handleNo()">No...</button>
+            </div>
+        </div>
+
+        <div id="successSection" class="success-message">
+            <div class="celebration-emoji">🎉💖✨</div>
+            <h2>¡Que sean muchos mas San Valentin a tu lado!</h2>
+            <div class="deco-line"></div>
+            <p>
+                No puedo esperar a que llegue el dia en que celebremos el San Valentin tirados en el sofa comiendo basura jaja.<br>
+                Eres increíble y estoy muy feliz de que hayas aceptado mi chiquita. 💕<br><br>
+                <em>Espero que te haya gustado mi pequeño HTMl que hice para ti, llevo desde las 12 haciendolo jijiji</em>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Create floating hearts
+        function createHeart() {
+            const heartsContainer = document.getElementById('heartsContainer');
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = Math.random() > 0.5 ? '💕' : '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heart.style.animationDuration = (Math.random() * 3 + 6) + 's';
+            heartsContainer.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 10000);
+        }
+
+        // Generate hearts continuously
+        setInterval(createHeart, 800);
+
+        // Initialize with some hearts
+        for (let i = 0; i < 10; i++) {
+            setTimeout(createHeart, i * 200);
+        }
+
+        // Handle Yes button
+        function handleYes() {
+            document.getElementById('questionSection').style.display = 'none';
+            document.getElementById('successSection').classList.add('active');
+            createConfetti();
+            
+            // Create more hearts celebration
+            for (let i = 0; i < 20; i++) {
+                setTimeout(createHeart, i * 100);
+            }
+        }
+
+        // Handle No button - make it harder to click
+        let noClickCount = 0;
+        function handleNo() {
+            const noBtn = document.getElementById('noBtn');
+            noClickCount++;
+            
+            const messages = [
+                "¿Estás segura tonta? 🥺",
+                "Piénsalo mejor... 💔",
+                "¡Coñoo, di que sí! 🙏",
+                "Dale que si tonti 😞",
+                "Una última oportunidad... 💝"
+            ];
+            
+            if (noClickCount < messages.length) {
+                noBtn.textContent = messages[noClickCount];
+                noBtn.style.transform = `translateX(${Math.random() * 40 - 20}px) translateY(${Math.random() * 40 - 20}px)`;
+            } else {
+                // After several attempts, automatically say yes
+                handleYes();
+            }
+        }
+
+        // Create confetti effect
+        function createConfetti() {
+            const colors = ['#ff6b9d', '#c41e3a', '#d4af37', '#ffd4d4'];
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.classList.add('confetti');
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-10px';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                    document.body.appendChild(confetti);
+                    confetti.classList.add('active');
+
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 3000);
+                }, i * 30);
+            }
+        }
+    </script>
+</body>
+</html>
